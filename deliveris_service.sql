@@ -1,6 +1,8 @@
 -- on utilise la commande "SHOW databases" pour afficher tout les dases des données
 SHOW databases;
 
+drop database IF EXISTS delivery_service;
+
 CREATE database IF NOT EXISTS delivery_service;
 
 -- on utilise la commande "USE" suivi par le nom du database dont on doit l'utiliser (dans cette cas on a "delivery_service")
@@ -89,4 +91,32 @@ where id = 1;
 -- on utilise le commande "DELETE FROM" pour supprimer les données d'un tableau
 delete from deliveries
 where id = 2;
+
+-- on utilise le commande "SELECT" pour afficher les données d'un tableau selon des conditions
+select * from deliveries;
+
+-- on utilise le commande "WHERE" pour filtrer les données d'un tableau selon des conditions
+select * from deliveries where status = 'pending';
+
+select * from deliveries where status = 'delivered';
+
+select * from deliveries where amount > 500.00;
+
+-- on utilise le commande "BETWEEN" pour filtrer les données d'un tableau selon une plage de valeurs
+select * from deliveries where delivery_date between '2026-01-01' and '2026-02-01';
+
+select * from deliveries where courier_id = 1;
+
+-- on utilise le commande "LIKE" pour filtrer les données d'un tableau selon un motif
+select * from deliveries where description like ('%chair%');
+
+-- on utilise le commande "ORDER BY" pour trier les données d'un tableau
+select * from deliveries order by delivery_date desc;
+
+select * from deliveries order by amount asc;
+
+-- on utilise le commande "LIMIT" pour limiter le nombre de résultats retournés par une requête
+select * from deliveries order by amount desc limit 5;
+
+select * from deliveries order by delivery_date desc limit 10;
 
