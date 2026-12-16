@@ -120,3 +120,28 @@ select * from deliveries order by amount desc limit 5;
 
 select * from deliveries order by delivery_date desc limit 10;
 
+
+-- on utilise le commande "SUM" pour calculer la somme des valeurs d'une colonne
+select sum(amount) as total_amount from deliveries;
+
+-- on peut aussi utiliser la commande "SUM" avec une condition pour calculer la somme des valeurs d'une colonne selon une condition
+select sum(amount) as total_amount from deliveries where status = 'delivered';
+
+select sum(amount) as total_amount from deliveries where status = 'pending';
+
+-- on utilise le commande "COUNT" pour compter le nombre de lignes d'une table
+select count(*) as total_deliveries from deliveries;
+
+-- on utilise le commande "AVG" pour calculer la moyenne des valeurs d'une colonne, "ROUND" pour arrondir le résultat à 2 décimales
+select round(avg(amount), 2) as average_amount from deliveries;
+
+-- on utilise le commande "MAX" pour trouver la valeur maximale d'une colonne
+select max(amount) as max_amount from deliveries;
+
+-- on utilise le commande "MIN" pour trouver la valeur minimale d'une colonne
+select min(amount) as min_amount from deliveries;
+
+-- on utilise le commande "SUM" avec une condition pour calculer la somme des valeurs d'une colonne selon une plage de dates
+select sum(amount) as total_amount_du_mois_de_février from deliveries where delivery_date between '2026-02-01' and '2026-02-28';
+
+select count(*) as total_deliveries_du_mois_de_février from deliveries where delivery_date between '2026-02-01' and '2026-02-28';
