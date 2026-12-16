@@ -30,8 +30,63 @@ CREATE table IF NOT EXISTS deliveries (
     FOREIGN KEY (courier_id) REFERENCES courier(id)
 );
 
--- on utilise le commande "DESCRIBE" pour afficher les données d'un tableau [champs, type de data] (une verification)
-
+-- on utilise le commande "DESCRIBE" pour afficher les informations d'un tableau [champs, type de data] (une verification)
 DESCRIBE courier;
 DESCRIBE deliveries;
+
+-- on utilise le commande "INSERT INTO" pour inserer des données dans un tableau
+INSERT INTO courier (name, phone, vehicle_type, description) 
+VALUES
+('Youssef El Amrani', '0612345678', 'car','Experienced driver, city center'),
+('Fatima Zahra Benali', '0623456789', 'motorcycle', 'Fast delivery, small packages'),
+('Omar Tazi', '0634567890', 'car','Large vehicle, handles bulky orders'),
+('Salma Idrissi', '0645678901', 'motorcycle', NULL),
+('Karim Benjelloun', '0656789012', 'car','Night shift specialist'),
+('Nadia Chraibi', '0667890123', 'motorcycle', 'Weekend deliveries');
+
+INSERT INTO deliveries (courier_id, order_reference, description, amount, status, delivery_date) 
+VALUES
+(4,'ORD-016','Grocery bag',75.00,'delivered','2026-01-03'),
+(1,'ORD-001','Electronics package',150.00,'delivered','2026-01-05'),
+(2,'ORD-006','Small parcel documents',15.00,'delivered','2026-01-08'),
+(6,'ORD-026','Running shoes',95.00,'delivered','2026-01-10'),
+(3,'ORD-011','Furniture - chair',180.00,'delivered','2026-01-12'),
+(5,'ORD-021','Computer monitor',280.00,'delivered','2026-01-15'),
+(1,'ORD-002','Clothing order',89.50,'delivered','2026-01-18'),
+(4,'ORD-017','Fresh produce',40.00,'delivered','2026-01-20'),
+(2,'ORD-007','Cosmetics set',60.25,'delivered','2026-01-25'),
+(6,'ORD-027','Backpack',60.00,'delivered','2026-01-28'),
+(3,'ORD-012','Refrigerator',899.99,'delivered','2026-01-30'),
+(5,'ORD-022','Printer',199.99,'delivered','2026-02-01'),
+(1,'ORD-003','Books bundle',45.00,'delivered','2026-02-02'),
+(4,'ORD-018','Bakery items',18.75,'delivered','2026-02-07'),
+(2,'ORD-008','Phone accessories',35.00,'pending','2026-02-11'),
+(3,'ORD-013','Washing machine',650.00,'pending','2026-02-14'),
+(6,'ORD-028','Winter jacket',140.00,'pending','2026-02-16'),
+(5,'ORD-023','Office chair',165.00,'pending','2026-02-18'),
+(1,'ORD-004','Kitchen appliance',320.75,'pending','2026-02-20'),
+(4,'ORD-019','Flower bouquet',55.00,'pending','2026-02-22'),
+(2,'ORD-009','Jewelry box',450.00,'delivered','2026-02-28'),
+(3,'ORD-014','Mattress',420.00,'delivered','2026-03-01'),
+(5,'ORD-024','Desk lamp',30.00,'delivered','2026-03-05'),
+(6,'ORD-029','Watch',275.00,'delivered','2026-03-08'),
+(1,'ORD-005','Sports equipment',210.00,'delivered','2026-03-10'),
+(4,'ORD-020','Pet food',90.00,'delivered','2026-03-12'),
+(2,'ORD-010','Prescription medicine',22.50,'delivered','2026-03-15'),
+(3,'ORD-015','TV stand',135.50,'delivered','2026-03-22'),
+(5,'ORD-025','External hard drive',110.00,'delivered','2026-03-25'),
+(6,'ORD-030','Sunglasses',85.00,'delivered','2026-03-28');
+
+-- on utilise le commande "SELECT * FROM" pour afficher tout les données d'un tableau
+select * from courier;
+select * from deliveries;
+
+-- on utilise le commande "UPDATE" pour modifier les données d'un tableau
+update deliveries 
+set description = 'Updated description', amount = 100.00, status = 'pending', delivery_date = '2026-02-15'
+where id = 1;
+
+-- on utilise le commande "DELETE FROM" pour supprimer les données d'un tableau
+delete from deliveries
+where id = 2;
 
