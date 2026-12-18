@@ -44,7 +44,8 @@ VALUES
 ('Omar Tazi', '0634567890', 'car','Large vehicle, handles bulky orders'),
 ('Salma Idrissi', '0645678901', 'motorcycle', NULL),
 ('Karim Benjelloun', '0656789012', 'car','Night shift specialist'),
-('Nadia Chraibi', '0667890123', 'motorcycle', 'Weekend deliveries');
+('Nadia Chraibi', '0667890123', 'motorcycle', 'Weekend deliveries'),
+('Khalid Bouanani', '0667899923', 'motorcycle', 'Weekend deliveries');
 
 INSERT INTO deliveries (courier_id, order_reference, description, amount, status, delivery_date) 
 VALUES
@@ -145,3 +146,57 @@ select min(amount) as min_amount from deliveries;
 select sum(amount) as total_amount_du_mois_de_février from deliveries where delivery_date between '2026-02-01' and '2026-02-28';
 
 select count(*) as total_deliveries_du_mois_de_février from deliveries where delivery_date between '2026-02-01' and '2026-02-28';
+
+-- on utilise le commande "GROUP BY" pour regrouper les données d'un tableau selon une colonne
+SELECT courier.name, count(deliveries.id) as total_deliveries 
+FROM courier 
+LEFT JOIN deliveries on courier.id = deliveries.courier_id 
+GROUP BY courier.id;
+
+SELECT courier.name, deliveries.courier_id
+FROM courier
+INNER JOIN deliveries ON courier.id = deliveries.courier_id
+WHERE deliveries.status = 'pending'
+GROUP BY deliveries.status;
+
+SELECT name,sum(amount) AS total_amount 
+FROM courier 
+INNER JOIN deliveries ON courier.id = deliveries.courier_id
+GROUP BY courier.name;
+
+SELECT courier.name, count(deliveries.status) as total_deliveries 
+FROM courier 
+LEFT JOIN deliveries on courier.id = deliveries.courier_id 
+WHERE deliveries.status = 'delivered'
+GROUP BY courier.name;
+
+-- on utilise le commande "HAVING" pour filtrer les données d'un tableau selon une condition sur une fonction d'agrégation
+SELECT name,sum(amount) AS total_amount 
+FROM courier 
+INNER JOIN deliveries ON courier.id = deliveries.courier_id
+GROUP BY courier.name
+HAVING total_amount >= 500;
+
+-- on utilise le commande "MONTH" pour extraire le mois d'une date et "LIMIT 1" pour afficher uniquement le résultat le plus élevé
+SELECT
+    MONTH(delivery_date) AS mois,
+    SUM(amount)          AS montant_total
+FROM deliveries
+GROUP BY mois
+ORDER BY montant_total DESC
+LIMIT 1;
+
+-- on utilise le commande "AVG" dans une sous-requête pour comparer le montant de chaque livraison à la moyenne des livraisons
+SELECT *
+FROM deliveries
+WHERE amount > (SELECT AVG(amount) FROM deliveries)
+ORDER BY amount DESC;
+
+-- on utilise le commande "IN" pour filtrer les données d'un tableau selon plusieurs valeurs et "MONTH" pour extraire le mois d'une date
+SELECT
+    MONTH(delivery_date) AS mois,
+    SUM(amount)          AS montant_total
+FROM deliveries
+WHERE MONTH(delivery_date) IN (1, 2)
+GROUP BY MONTH(delivery_date)
+ORDER BY mois;
